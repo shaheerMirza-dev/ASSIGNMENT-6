@@ -1,0 +1,42 @@
+<!DOCTYPE html>  <head>  <title> Time Checker </title>  </head>  <body> <center>
+
+            <h3>  <marquee behavior="alternate" scrollamount="5" bgcolor="#999999" size="5" color="#999999">[ Assignment 6 ] Made by Muhammad Shaheer Mirza</marquee></h3>
+
+    <h1>Check How Much Time is Left :</h1>
+
+    <input type="date" id="eventInput">
+
+    <button id="eventButton">Remaining Time</button>
+
+    <div id="result"></div>
+
+</center>  </body>  <script>
+
+        let eventInput = document.getElementById("eventInput")
+        let eventButton = document.getElementById("eventButton")
+        let result = document.getElementById("result")
+        function remainingTimeLeft() {
+            result.innerHTML = ""
+            let eventDate = new Date(eventInput.value)
+            let now = new Date()
+            let difference = eventDate.getTime() - now.getTime()
+            if (difference < 0) {
+                result.innerHTML = "<h3>Event has already passed!</h3>"
+                return }
+            let days = Math.floor(difference / (1000 * 60 * 60 * 24))
+            let hours = Math.floor(
+                (difference % (1000 * 60 * 60 * 24)) /
+                (1000 * 60 * 60) )
+            let minutes = Math.floor(
+                (difference % (1000 * 60 * 60)) /
+                (1000 * 60) )
+            let seconds = Math.floor(
+                (difference % (1000 * 60)) /
+                1000 )
+            result.innerHTML += "<p>Remaining Days: " + days + "</p>"
+            result.innerHTML += "<p>Remaining Hours: " + hours + "</p>"
+            result.innerHTML += "<p>Remaining Minutes: " + minutes + "</p>"
+            result.innerHTML += "<p>Remaining Seconds: " + seconds + "</p>" }
+        eventButton.addEventListener("click", remainingTimeLeft)
+
+    </script>  </html>
